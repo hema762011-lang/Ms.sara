@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MISS SARA EL-SAYED | THE MATH UNIVERSE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --main-glow: #00d2ff;
+            --sub-glow: #3a7bd5;
+            --deep-dark: #050505;
+            --card-glass: rgba(255, 255, 255, 0.01);
+            --border-glass: rgba(255, 255, 255, 0.08);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--deep-dark);
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* خلفية الكون المتحرك */
+        .universe {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; background: radial-gradient(circle at 50% 50%, #101010 0%, #000 100%);
+        }
+
+        .star {
+            position: absolute; background: white; border-radius: 50%;
+            opacity: 0.3; animation: twinkle 5s infinite;
+        }
+
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.8; } }
+
+        /* --- 1. هيدر (The Hero Entrance) --- */
+        header {
+            min-height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 2rem; position: relative;
+        }
+
+        .pfp-orbit {
+            position: relative; width: clamp(250px, 45vw, 400px); height: clamp(250px, 45vw, 400px);
+            margin-bottom: 3rem;
+        }
+
+        .pfp-orbit img {
+            width: 100%; height: 100%; border-radius: 50%;
+            object-fit: cover; border: 2px solid var(--border-glass);
+            position: relative; z-index: 5; filter: grayscale(20%);
+        }
+
+        .orbit-ring {
+            position: absolute; inset: -20px; border: 1px solid var(--main-glow);
+            border-radius: 50%; opacity: 0.3; animation: spin 20s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        h1 { 
+            font-size: clamp(3.5rem, 15vw, 9rem); font-weight: 900; 
+            background: linear-gradient(to bottom, #fff, #888);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            line-height: 1; letter-spacing: -3px;
+        }
+
+        /* --- 2. سكشن Bento (Grid متطور) --- */
+        .bento-container {
+            display: grid; grid-template-columns: repeat(6, 1fr);
+            gap: 1.5rem; padding: 2rem; max-width: 1500px; margin: 0 auto;
+        }
+
+        .bento-card {
+            background: var(--card-glass); border: 1px solid var(--border-glass);
+            border-radius: 40px; padding: 3rem; backdrop-filter: blur(30px);
+            transition: 0.6s cubic-bezier(0.2, 1, 0.2, 1);
+        }
+
+        .bento-card:hover { border-color: var(--main-glow); background: rgba(255,255,255,0.03); transform: translateY(-10px); }
+
+        .span-4 { grid-column: span 4; } .span-2 { grid-column: span 2; }
+        .tall { grid-row: span 2; }
+
+        /* --- 3. سكشن "المنهج العملاق" (Long Vertical Content) --- */
+        .journey-section { padding: 150px 5vw; }
+        
+        .step-box {
+            position: relative; padding: 4rem; border-left: 1px solid var(--border-glass);
+            margin-bottom: 4rem; max-width: 800px; transition: 0.4s;
+        }
+
+        .step-box:hover { border-left: 4px solid var(--main-glow); }
+        .step-num { font-size: 5rem; font-weight: 900; opacity: 0.1; position: absolute; left: -2rem; top: 0; }
+
+        /* --- 4. سكشن "تحدي الأوائل" (Full Width Neon) --- */
+        .neon-cta-box {
+            background: linear-gradient(90deg, var(--main-glow), var(--sub-glow));
+            padding: 8rem 2rem; text-align: center; border-radius: 50px;
+            margin: 5rem 2rem; box-shadow: 0 0 100px rgba(0, 210, 255, 0.2);
+        }
+
+        /* --- 5. الفوتر (The Grand Exit) --- */
+        footer {
+            background: #000; padding: 150px 5vw; text-align: center;
+            border-top: 1px solid var(--border-glass);
+        }
+
+        .big-link {
+            font-size: clamp(2rem, 10vw, 5rem); font-weight: 900;
+            text-decoration: none; color: #fff; border-bottom: 5px solid var(--main-glow);
+            transition: 0.3s;
+        }
+
+        .big-link:hover { color: var(--main-glow); }
+
+        /* --- التجاوب مع جميع الأجهزة --- */
+        @media (max-width: 1024px) {
+            .bento-container { grid-template-columns: 1fr; }
+            .span-4, .span-2, .tall { grid-column: span 1; grid-row: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="universe">
+        <div class="star" style="top: 10%; left: 20%; width: 2px; height: 2px;"></div>
+        <div class="star" style="top: 50%; left: 80%; width: 3px; height: 3px;"></div>
+        <div class="star" style="top: 70%; left: 30%; width: 1px; height: 1px;"></div>
+    </div>
+
+    <header>
+        <div class="pfp-orbit">
+            <div class="orbit-ring"></div>
+            <img src="sara.jpg" alt="MISS SARA">
+        </div>
+        <h1>ميس سارة<br>السيد</h1>
+        <p style="font-size: 1.2rem; letter-spacing: 10px; margin-top: 2rem; color: var(--main-glow);">THE MATH ARCHITECT</p>
+    </header>
+
+    <div class="bento-container">
+        <div class="bento-card span-4">
+            <h3 style="font-size: 2.5rem; color: var(--main-glow);">عصر الرياضيات الجديد</h3>
+            <p style="font-size: 1.5rem; margin-top: 1.5rem; opacity: 0.8;">مع ميس سارة، إحنا بنحول أصعب المسائل لأبسط الحلول. نظامنا بيعتمد على الشرح التخيلي وربط المنهج بالواقع، عشان الطالب ميحفظش.. الطالب يفهم ويطبق ويبدع.</p>
+        </div>
+        <div class="bento-card span-2 tall" style="display: flex; flex-direction: column; justify-content: center;">
+            <h3 style="font-size: 4rem;">100%</h3>
+            <p>نسبة التقفيل المعتادة لطلابنا كل سنة.</p>
+        </div>
+        <div class="bento-card span-2">
+            <h3>📍 الإسكندرية</h3>
+            <p>أقوى المجموعات في جميع المناطق.</p>
+        </div>
+        <div class="bento-card span-4">
+            <h3 style="color: var(--main-glow);">🚀 مراجعات ليلة الامتحان</h3>
+            <p>ليالي الامتحان عندنا هي "ليالي الحسم". بنلم المنهج كله في حصص مكثفة وتوقعات مبيخرجش عنها الامتحان.</p>
+        </div>
+    </div>
+
+    <section class="journey-section">
+        <h2 style="font-size: clamp(2rem, 5vw, 4rem); margin-bottom: 5rem;">رحلة <span style="color: var(--main-glow);">الامتياز</span></h2>
+        
+        <div class="step-box">
+            <div class="step-num">01</div>
+            <h3>تأسيس القواعد</h3>
+            <p>بنبني أساس الطالب من الصفر، بنراجع كل اللي فاته عشان يقف على أرض صلبة في المنهج الجديد.</p>
+        </div>
+
+        <div class="step-box">
+            <div class="step-num">02</div>
+            <h3>الشرح البرمجي</h3>
+            <p>شرح المنهج بأسلوب علمي منظم، بيخلي الطالب يحل المسائل كأنه بيبرمج عقله على النجاح.</p>
+        </div>
+
+        <div class="step-box">
+            <div class="step-num">03</div>
+            <h3>بنوك الأسئلة</h3>
+            <p>حل آلاف الأفكار من كتاب المعاصر والوزارة والمحافظات، مفيش فكرة هتعدي علينا.</p>
+        </div>
+
+        <div class="step-box">
+            <div class="step-num">04</div>
+            <h3>الدعم النفسي</h3>
+            <p>إحنا مع الطالب خطوة بخطوة، بنكسر حاجز الخوف من الرياضيات وبنحولها لمادته المفضلة.</p>
+        </div>
+    </section>
+
+    <div class="neon-cta-box">
+        <h2 style="font-size: clamp(2rem, 6vw, 4.5rem); margin-bottom: 2rem;">جاهز تكون الأول على الإسكندرية؟</h2>
+        <p style="font-size: 1.5rem; margin-bottom: 3.5rem;">الأماكن بتخلص بسرعة.. الحق مكانك في القمة</p>
+        <a href="https://wa.me/201285351752" style="padding: 1.5rem 5rem; background: #fff; color: #000; border-radius: 100px; text-decoration: none; font-weight: 900; font-size: 1.5rem;">احجز الآن</a>
+    </div>
+
+    <footer>
+        <a href="https://wa.me/201285351752" class="big-link">SARA EL-SAYED</a>
+        <div style="margin-top: 5rem; display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; opacity: 0.5;">
+            <p>EXPERIENCE: +12 YEARS</p>
+            <p>LOCATION: ALEXANDRIA</p>
+            <p>LEVEL: LEGENDARY</p>
+        </div>
+        <div style="margin-top: 100px; font-size: 0.9rem; opacity: 0.3; letter-spacing: 5px;">
+            DESIGNED & CRAFTED BY <span style="color: #fff; font-weight: bold;">HEMA</span>
+        </div>
+    </footer>
+
+</body>
+</html>
